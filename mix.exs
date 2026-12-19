@@ -93,7 +93,9 @@ defmodule Filament.MixProject do
       # Phoenix LiveView dependencies for runtime and testing
       {:phoenix, "~> 1.7"},
       # Filament builds on LiveView's tag tokenizer and diff structures, which
-      # may change in a minor release. Widen this after testing each one.
+      # may change in any release: the tokenizer did in 1.2.17. CI tests the
+      # locked version and the last before that change. Widen this after
+      # testing each minor.
       {:phoenix_live_view, "~> 1.2.0"},
       {:phoenix_html, "~> 4.0"},
       {:plug, "~> 1.16"},
