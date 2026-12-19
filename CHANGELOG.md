@@ -35,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `~F` compiles with Phoenix LiveView 1.2.17 and later, whose tag tokenizer
+  takes another argument. Before, a component failed to compile with
+  `Phoenix.LiveView.TagEngine.Tokenizer.finalize/4 is undefined`.
+
 ### Security
 
 ## [0.6.0] - 2026-10-25

@@ -89,12 +89,21 @@ defmodule Filament.TagEngine do
     }
   end
 
+  # Phoenix LiveView 1.2.17 gave the tokenizer's finalize the function HEEx
+  # trims leading text with.
+  if Code.ensure_loaded?(Tokenizer) and function_exported?(Tokenizer, :finalize, 5) do
+    defp finalize(tokens, file, cont, source),
+      do: Tokenizer.finalize(tokens, file, cont, source, &String.trim_leading/1)
+  else
+    defp finalize(tokens, file, cont, source), do: Tokenizer.finalize(tokens, file, cont, source)
+  end
+
   ## These callbacks return AST
 
   @impl true
   def handle_body(state) do
     %{tokens: tokens, file: file, cont: cont, source: source} = state
-    tokens = Tokenizer.finalize(tokens, file, cont, source)
+    tokens = finalize(tokens, file, cont, source)
 
     token_state =
       state
