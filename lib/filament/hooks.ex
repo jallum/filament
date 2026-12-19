@@ -146,7 +146,7 @@ defmodule Filament.Hooks do
   A view that assigns `page_title` in its own `mount/3` keeps it.
 
   In a `Filament.LiveComponent` it declares nothing: the LiveView hosting
-  it owns the head. `Filament.Test.head/1` returns what a view declares.
+  it owns the head. `Filament.Test.declared_head/1` returns what a view declares.
   """
   @spec use_head(keyword()) :: :ok
   def use_head(opts) when is_list(opts) do

@@ -331,11 +331,11 @@ defmodule Filament.Test do
   its `:title`, `:canonical` and `:meta`, the deepest declaration of each
   winning, as the page's would.
 
-      assert head(view).title == "Federal 9mm 115gr · brasscheck.bot"
-      assert head(view).meta["description"] =~ "per round"
+      assert declared_head(view).title == "Federal 9mm 115gr · brasscheck.bot"
+      assert declared_head(view).meta["description"] =~ "per round"
   """
-  @spec head(t()) :: %{title: String.t() | nil, canonical: String.t() | nil, meta: %{String.t() => String.t()}}
-  def head(%__MODULE__{fiber_tree: tree}), do: Filament.Head.collect(tree)
+  @spec declared_head(t()) :: %{title: String.t() | nil, canonical: String.t() | nil, meta: %{String.t() => String.t()}}
+  def declared_head(%__MODULE__{fiber_tree: tree}), do: Filament.Head.collect(tree)
 
   @doc """
   The navigations the view's components asked for with

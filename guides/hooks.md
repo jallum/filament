@@ -349,7 +349,7 @@ them and when a live navigation reaches another `Filament.LiveView`. A view
 that assigns `page_title` in its own `mount/3` keeps that title.
 
 A component in a `Filament.LiveComponent` declares nothing, because the
-LiveView that hosts it owns the head. In tests, `Filament.Test.head/1`
+LiveView that hosts it owns the head. In tests, `Filament.Test.declared_head/1`
 returns what a view declares.
 
 ## Composing hooks into custom hooks
