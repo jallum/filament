@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Filament.LiveView.head_tags/1`. The view's runtime script keeps them
   current as they change and across live navigation, which LiveView
   doesn't do for a root layout. A view that assigns `page_title` itself
-  keeps it. `Filament.Test.head/1` returns what a view declares.
+  keeps it. `Filament.Test.declared_head/1` returns what a view declares.
 
 ### Changed
 

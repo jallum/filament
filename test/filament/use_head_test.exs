@@ -79,7 +79,7 @@ defmodule Filament.UseHeadTest do
   test "the deepest declaration of each wins, meta merged by name" do
     view = mount!(Layout, %{})
 
-    assert head(view) == %{
+    assert declared_head(view) == %{
              title: "boots · Shop",
              canonical: "https://shop.test/boots",
              meta: %{"description" => "boots", "og:site_name" => "Shop"}
@@ -89,7 +89,7 @@ defmodule Filament.UseHeadTest do
   test "a nil declares nothing, leaving what's above" do
     view = mount!(Layout, %{name: nil})
 
-    assert head(view) == %{
+    assert declared_head(view) == %{
              title: "Shop",
              canonical: nil,
              meta: %{"description" => "Everything we sell", "og:site_name" => "Shop"}
@@ -99,22 +99,22 @@ defmodule Filament.UseHeadTest do
   test "follows the tree as it changes, and a reused child keeps its declaration" do
     view = mount!(Layout, %{})
     view = click!(view, "button")
-    assert head(view).title == "boots · Shop"
+    assert declared_head(view).title == "boots · Shop"
 
     view = put_props(view, name: "hats")
-    assert head(view).canonical == "https://shop.test/hats"
+    assert declared_head(view).canonical == "https://shop.test/hats"
 
     view = put_props(view, show: false)
-    assert head(view).title == "Shop"
-    assert head(view).canonical == nil
+    assert declared_head(view).title == "Shop"
+    assert declared_head(view).canonical == nil
   end
 
   test "a child's own render changes the head, its ancestors' declarations kept" do
     view = mount!(Shelf, %{})
-    assert head(view) == %{title: "socks · Shop", canonical: "https://shop.test/shelf", meta: %{}}
+    assert declared_head(view) == %{title: "socks · Shop", canonical: "https://shop.test/shelf", meta: %{}}
 
     view = click!(view, "button.rename")
-    assert head(view) == %{title: "scarves · Shop", canonical: "https://shop.test/shelf", meta: %{}}
+    assert declared_head(view) == %{title: "scarves · Shop", canonical: "https://shop.test/shelf", meta: %{}}
   end
 
   test "raises on options it doesn't take" do
